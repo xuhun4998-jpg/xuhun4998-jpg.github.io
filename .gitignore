@@ -1,0 +1,13 @@
+*.zip
+*.rar
+*.7z
+*.tar.gz
+*.tgz
+_source_materials/
+_extracted_candidates/
+.DS_Store
+work/
+*.docx
+*.pptx
+*.pdf
+!assets/cv-public.pdf

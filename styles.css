@@ -1,0 +1,93 @@
+:root {
+  --bg:#ffffff;
+  --text:#252525;
+  --heading:#222222;
+  --muted:#5f6368;
+  --border:#e5e7eb;
+  --accent:#660874;
+  --accent-hover:#4b0656;
+  --accent-soft:#f8f2fa;
+  --rule:#f0f2f4;
+  --shade:rgb(18 13 22 / 72%);
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth; scroll-padding-top:18px}
+body {
+  margin:0 auto;
+  max-width:884px;
+  padding:0 24px 64px;
+  background:var(--bg);
+  color:var(--text);
+  font:14px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  overflow-wrap:anywhere;
+}
+a {color:var(--accent); text-decoration:none; text-underline-offset:3px}
+a:hover {color:var(--accent-hover); text-decoration:underline}
+:focus-visible {outline:2px solid var(--accent); outline-offset:3px}
+.skip {position:absolute; top:-5em; background:var(--bg); padding:6px}
+.skip:focus {top:0}
+nav {display:flex; gap:28px; border-bottom:1px solid var(--border)}
+nav a {color:var(--text); padding:17px 0 12px; white-space:nowrap; font-weight:500}
+nav a:hover, nav a[aria-current] {color:var(--accent); text-decoration:none; border-bottom:2px solid var(--accent); margin-bottom:-1px}
+header {display:grid; grid-template-columns:1fr 160px; align-items:center; gap:36px; margin-top:34px}
+h1,h2,h3,p,ul {margin:0}
+h1,h2,h3,strong {color:var(--heading)}
+h1 {font-size:28px; line-height:1.32; margin-bottom:13px}
+[lang="zh-CN"] {font-size:13.5px; font-weight:400; color:var(--muted); margin-left:5px}
+h1 span[lang] {font-size:23px; font-weight:500; color:var(--heading); margin-left:6px}
+header p {margin-bottom:10px}
+img,button,dialog {border-radius:0}
+img {display:block; max-width:100%; object-fit:contain}
+.portrait {object-fit:cover}
+.links {display:flex; flex-wrap:wrap; color:var(--muted); font-size:13.5px}
+.links span::before,.links a+a::before {content:"/"; color:var(--muted); margin:0 8px}
+section {margin-top:40px}
+h2 {font-size:17px; line-height:1.45; padding-bottom:7px; border-bottom:1px solid var(--border); margin-bottom:17px}
+h3 {font-size:14px; line-height:1.55}
+.school,.paper {display:grid; grid-template-columns:54px minmax(0,1fr); gap:17px; align-items:center}
+article+article {margin-top:19px}
+.row {display:flex; justify-content:space-between; align-items:baseline; gap:14px}
+time,.date,.meta,.status,.note {color:var(--muted); font-size:13px}
+time,.date {white-space:nowrap}
+.paper {grid-template-columns:196px minmax(0,1fr); gap:22px; align-items:start}
+.paper+.paper {border-top:1px solid var(--rule); padding-top:21px; margin-top:21px}
+.paper h3 span {display:block; margin:2px 0 0}
+.paper p,#experience article p {margin-top:4px}
+.paper p:last-of-type {margin:7px 0 4px}
+button {background:var(--bg); color:var(--accent); font:inherit; border:1px solid var(--border); cursor:pointer}
+.figure-button {width:196px; max-width:100%; padding:3px; cursor:zoom-in; margin-top:4px}
+.figure-button img {width:100%; max-height:165px}
+button:hover {border-color:var(--accent); background:var(--accent-soft)}
+.note {margin-top:15px}
+ul {padding-left:19px}
+li+li {margin-top:6px}
+dialog {width:min(992px,94vw); max-width:none; border:0; padding:16px; background:var(--bg); color:var(--text)}
+dialog::backdrop {background:var(--shade)}
+dialog form {display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px}
+dialog button {padding:3px 12px}
+dialog img {width:100%; max-height:72vh}
+html:has(dialog[open]) {overflow:hidden}
+@media (max-width:760px) {
+  nav {gap:0; justify-content:space-between}
+  .row {display:block}
+}
+@media (max-width:620px) {
+  header {grid-template-columns:1fr; gap:20px; margin-top:24px}
+  .portrait {grid-row:1; justify-self:center}
+  nav {font-size:clamp(10px,2.88vw,14px)}
+  .paper {gap:14px}
+  .school {gap:12px; align-items:start}
+  section {margin-top:34px}
+}
+@media (max-width:500px) {
+  .paper {grid-template-columns:1fr}
+  .figure-button {justify-self:center}
+  .links span::before,.links a+a::before {margin:0 5px}
+}
+@media (max-width:370px) {
+  body {padding-inline:13px}
+  nav {font-size:3vw}
+}
+@media (prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+}
