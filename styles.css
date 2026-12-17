@@ -91,3 +91,24 @@ html:has(dialog[open]) {overflow:hidden}
 @media (prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
 }
+
+.school img[src$="tsinghua-logo.png"] {filter:url("#tsinghua-ink")}
+.school img[src$="cau-logo.png"] {filter:url("#cau-ink")}
+.school h3 span {display:inline-block; white-space:nowrap}
+@media (prefers-color-scheme:dark) {
+  :root {
+    color-scheme:dark;
+    --bg:#18171b;
+    --text:#e7e5ea;
+    --heading:#faf9fc;
+    --muted:#bcb8c4;
+    --border:#413e46;
+    --rule:#333039;
+    --accent:#dfa3eb;
+    --accent-hover:#f2cbfa;
+    --accent-soft:#332639;
+  }
+  .school img {background-color:transparent}
+  .school img[src$="tsinghua-logo.png"] {filter:url("#tsinghua-ink") contrast(.52) brightness(1.8)}
+  .school img[src$="cau-logo.png"] {filter:url("#cau-ink") contrast(.73) brightness(1.63)}
+}
